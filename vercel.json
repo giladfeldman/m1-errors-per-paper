@@ -1,5 +1,0 @@
-{
-  "build": "echo 'skipping build'",
-  "install": "echo 'skipping install'",
-  "output": "."
-}

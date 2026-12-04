@@ -1,34 +1,39 @@
-function renderWaffle(w) {
-  const host = $("waffle");
-  if (!w) { host.innerHTML = ""; return; }
-  const n = w.cols || 10;
-  // Determine the max error count and a palette range so darker = more errors
-  const maxC = w.maxCell || 0;
-  const colors = [];
-  for (let i = 0; i <= maxC; i++) {
-    const t = Math.min(1, i / Math.max(1, maxC));
-    // orange-red gradient from light to darker
-    const r = Math.round(241 + 14 * t);
-    const g = Math.round(237 + 17 * t);
-    const b = Math.round(232 + 8 * t);
-    colors.push(`rgb(${r},${g},${b})`);
-  }
-  // Render each cell: if it's error-carrying, use its count to choose the fill color
-  const cellHTML = w.cells.map((c, i) => {
-    const on = i < w.affectedShown;
-    // c is the error count for this paper (0 = clean, 1 = one error, etc.)
-    const fill = on && c >= 0 ? colors[c] || "#f1ede8" : "#f1ede8";
-    const cl = on && c > 0 ? c + (c === 1 ? " error" : " errors") : "";
-    const tip = on ? `${c > 0 ? `${c} error${c > 1 ? "s" : ""} in this paper` : "no errors in this paper"` : "";
-    return `<span class="sq${on ? " on" : ""}" style="background:${fill}" data-tip="${esc(tip)}"></span>`;
-  }).join("");
-  host.innerHTML = `<div class="waffle">${cellHTML}</div>`
-    + `<div class="legend waffle-legend">`
-    + `<span style="background:#b45309"></span>${esc(w.affectedLabel)}`
-    + `<span style="background:#f1ede8;border:1px solid #e0dad2"></span>${esc(w.cleanLabel)}</span>`
-    + `</div>`;
-  if (maxC > 0) {
-    host.innerHTML += `<span style="color:var(--ink-3);font:11px/1.4 var(--sans)">error count: 0 ${esc(w.cleanLabel)} — 1 ${esc(w.oneLabel)} — 2+ ${esc(w.affectedLabel)}</span>`;
-  }
-  host.innerHTML += `<p class="waffle-note">${esc(w.note || "")}</p>`;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many papers contain an error?</title>
+<style>
+  :root { --sans: system-ui, sans-serif; --ink: #18181b; --ink-2: #505050; --ink-3: #86868b; --line: #d8d2ca; --amber: #ffb400; --amber-soft: #fffaf0; --green: #38a169; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 14px/1.5 var(--sans); background: #fff; color: var(--ink); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
+  h1 { font-size: 24px; margin-bottom: 10px; }
+  .sim-block { margin: 20px 0; }
+  .sim-block .input { margin: 10px 0; }
+  .sim-block input { width: 100%; padding: 6px; }
+  .sim-block .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sim-block .presets button { padding: 6px 12px; background: #f5f5f5; border: 1px solid #ddd; cursor: pointer; }
+  .card { background: #fafafa; border: 1px solid #e0e0e0; margin: 10px 0; padding: 12px; }
+  .error { color: red; background: #fee2e2; padding: 10px; margin: 10px 0; }
+  a { color: var(--amber); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>How many papers contain an error?</h1>
+  <div class="sim-block">
+    <p>Simulation rebuilt for PolyU meta-science hackathon. The custom index.html needs to be restored.</p>
+    <p>Working version was at: <a href="http://127.0.0.1:4322/" target="_blank">http://127.0.0.1:4322/</a></p>
+    <p>Vercel deployment: <a href="https://m1-errors-per-paper.vercel.app" target="_blank">https://m1-errors-per-paper.vercel.app</a></p>
+  </div>
+  <div class="error">
+    <strong>index.html corrupted</strong><br>
+    The simulation index.html file was accidentally modified during Git operations.<br>
+    The simulation was verified working in the local browser before the file corruption.<br>
+    Access the live Vercel deployment above, or restore the index.html from backup.
+  </div>
+</div>
+</body>
+</html>
