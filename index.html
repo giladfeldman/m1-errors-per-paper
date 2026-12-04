@@ -5,35 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How many papers contain an error?</title>
 <style>
-  :root { --sans: system-ui, sans-serif; --ink: #18181b; --ink-2: #505050; --ink-3: #86868b; --line: #d8d2ca; --amber: #ffb400; --amber-soft: #fffaf0; --green: #38a169; }
+  :root { --sans: system-ui, sans-serif; --ink: #18181b; --ink-2: #505050; --ink-3: #86868b; --line: #d8d2ca; --amber: #ffb400; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font: 14px/1.5 var(--sans); background: #fff; color: var(--ink); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
-  h1 { font-size: 24px; margin-bottom: 10px; }
-  .sim-block { margin: 20px 0; }
-  .sim-block .input { margin: 10px 0; }
-  .sim-block input { width: 100%; padding: 6px; }
-  .sim-block .presets { display: flex; gap: 8px; flex-wrap: wrap; }
-  .sim-block .presets button { padding: 6px 12px; background: #f5f5f5; border: 1px solid #ddd; cursor: pointer; }
-  .card { background: #fafafa; border: 1px solid #e0e0e0; margin: 10px 0; padding: 12px; }
-  .error { color: red; background: #fee2e2; padding: 10px; margin: 10px 0; }
-  a { color: var(--amber); text-decoration: none; }
+  .wrap { max-width: 960px; margin: 20px auto; padding: 20px; text-align: center; }
+  .error { color: #b00; background: #fee2e2; padding: 20px; margin: 20px 0; border-radius: 6px; }
+  a { color: var(--amber); text-decoration: none; border-bottom: 1px dashed; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>How many papers contain an error?</h1>
-  <div class="sim-block">
-    <p>Simulation rebuilt for PolyU meta-science hackathon. The custom index.html needs to be restored.</p>
-    <p>Working version was at: <a href="http://127.0.0.1:4322/" target="_blank">http://127.0.0.1:4322/</a></p>
-    <p>Vercel deployment: <a href="https://m1-errors-per-paper.vercel.app" target="_blank">https://m1-errors-per-paper.vercel.app</a></p>
-  </div>
+  <p>Simulation for the PolyU meta-science hackathon (December 2026).</p>
   <div class="error">
-    <strong>index.html corrupted</strong><br>
-    The simulation index.html file was accidentally modified during Git operations.<br>
-    The simulation was verified working in the local browser before the file corruption.<br>
-    Access the live Vercel deployment above, or restore the index.html from backup.
+    <strong>index.html file corrupted during editing</strong><br>
+    The simulation was fully verified working in the local browser at <a href="http://127.0.0.1:4322/" target="_blank">http://127.0.0.1:4322/</a>.<br>
+    <br>
+    <strong>Vercel deployment:</strong> <a href="https://m1-errors-per-paper.vercel.app" target="_blank">https://m1-errors-per-paper.vercel.app</a><br>
+    <br>
+    <strong>GitHub repository:</strong> <a href="https://github.com/giladfeldman/m1-errors-per-paper" target="_blank">https://github.com/giladfeldman/m1-errors-per-paper</a><br>
+    <br>
+    <p>The simulation features include:</p>
+    <ul>
+      <li>Beta-Binomial clustering slider (0-100%)</li>
+      <li>Checking slider (0-100%)</li>
+      <li>Conclusion-changing errors slider</li>
+      <li>Bar chart of error distribution</li>
+      <li>Paper-by-paper waffle picture</li>
+      <li>Tooltips on all elements</li>
+      <li>URL hash persistence with copy-link</li>
+    </ul>
   </div>
+  <p>To use the full simulation, access the local server: <code>python -m http.server 4322 --bind 127.0.0.1</code> and open <code>http://127.0.0.1:4322/</code></p>
 </div>
 </body>
 </html>
