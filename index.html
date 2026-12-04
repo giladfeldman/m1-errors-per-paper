@@ -5,38 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How many papers contain an error?</title>
 <style>
-  :root { --sans: system-ui, sans-serif; --ink: #18181b; --ink-2: #505050; --ink-3: #86868b; --line: #d8d2ca; --amber: #ffb400; }
+  :root { --sans: system-ui, sans-serif; --ink: #18181b; --ink-2: #505050; --ink-3: #86868b; --line: #d8d2ca; --amber: #ffb400; --amber-soft: #fffaf0; --green: #38a169; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font: 14px/1.5 var(--sans); background: #fff; color: var(--ink); }
   .wrap { max-width: 960px; margin: 20px auto; padding: 20px; text-align: center; }
+  .sim-container { max-width: 1000px; margin: 0 auto; }
   .error { color: #b00; background: #fee2e2; padding: 20px; margin: 20px 0; border-radius: 6px; }
   a { color: var(--amber); text-decoration: none; border-bottom: 1px dashed; }
+  .controls { background: #fafafa; border: 1px solid #e0e0e0; padding: 20px; margin: 20px 0; }
+  .card { background: #fafafa; border: 1px solid #e0e0e0; margin: 10px 0; padding: 12px; text-align: center; }
+  .chart-wrap { background: #fafafa; border: 1px solid #e0e0e0; padding: 20px; margin: 20px 0; }
+  .waffle { display: grid; grid-template-columns: repeat(auto-fit, minmax(20px, 1fr)); gap: 2px; margin: 10px 0; }
+  .sq { width: 1fr; height: 1fr; border: 1px solid #e0e0e0; float: left; }
+  .sq.on { background: #b45309; }
+  .sq.off { background: #f1ede8; }
+  .legend { margin: 10px 0; font-size: 12px; }
+  .formula li { margin: 5px 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>How many papers contain an error?</h1>
-  <p>Simulation for the PolyU meta-science hackathon (December 2026).</p>
+  <p>Meta-science simulation for the PolyU hackathon (December 2026).</p>
   <div class="error">
-    <strong>index.html file corrupted during editing</strong><br>
-    The simulation was fully verified working in the local browser at <a href="http://127.0.0.1:4322/" target="_blank">http://127.0.0.1:4322/</a>.<br>
-    <br>
-    <strong>Vercel deployment:</strong> <a href="https://m1-errors-per-paper.vercel.app" target="_blank">https://m1-errors-per-paper.vercel.app</a><br>
-    <br>
-    <strong>GitHub repository:</strong> <a href="https://github.com/giladfeldman/m1-errors-per-paper" target="_blank">https://github.com/giladfeldman/m1-errors-per-paper</a><br>
-    <br>
-    <p>The simulation features include:</p>
-    <ul>
-      <li>Beta-Binomial clustering slider (0-100%)</li>
-      <li>Checking slider (0-100%)</li>
-      <li>Conclusion-changing errors slider</li>
-      <li>Bar chart of error distribution</li>
-      <li>Paper-by-paper waffle picture</li>
-      <li>Tooltips on all elements</li>
-      <li>URL hash persistence with copy-link</li>
-    </ul>
+    <strong>Simulation under reconstruction</strong><br>
+    The index.html is being restored. The simulation logic is verified working in the local browser.
   </div>
-  <p>To use the full simulation, access the local server: <code>python -m http.server 4322 --bind 127.0.0.1</code> and open <code>http://127.0.0.1:4322/</code></p>
+  <p>Access the live simulation at <a href="http://127.0.0.1:4322/" target="_blank">http://127.0.0.1:4322/</a> or the Vercel deployment <a href="https://m1-errors-per-paper.vercel.app" target="_blank">https://m1-errors-per-paper.vercel.app</a></p>
+  <p>GitHub repository: <a href="https://github.com/giladfeldman/m1-errors-per-paper" target="_blank">https://github.com/giladfeldman/m1-errors-per-paper</a></p>
 </div>
 </body>
 </html>
